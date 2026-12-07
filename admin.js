@@ -27,6 +27,7 @@ const maxProductImageSize = 5 * 1024 * 1024;
 const maxProductImages = 4;
 let productImageObjectUrls = [];
 let existingProductImageUrls = [];
+let selectedProductImageFiles = [];
 const ordersById = new Map();
 let currentAdminEmailValue = "";
 const productStatuses = {
@@ -126,6 +127,7 @@ async function loadStoreSettings() {
 function editProduct(product) {
   productForm.hidden = false;
   productImageFileInput.value = "";
+  selectedProductImageFiles = [];
   existingProductImageUrls = getProductImageUrls(product);
   productForm.elements.id.value = product.id;
   productForm.elements.name.value = product.name;
@@ -157,7 +159,7 @@ function updateProductImagePreview() {
   productImageObjectUrls = [];
   productImagePreviewList.replaceChildren();
 
-  const imageFiles = Array.from(productImageFileInput.files);
+  const imageFiles = selectedProductImageFiles;
   const previewItems = imageFiles.length
     ? imageFiles.map(file => ({ file, label: file.name }))
     : existingProductImageUrls.map((url, index) => ({ url, label: `Image ${index + 1}` }));
@@ -189,11 +191,8 @@ function updateProductImagePreview() {
       removeButton.textContent = "Retirer";
       removeButton.setAttribute("aria-label", `Retirer ${item.file.name}`);
       removeButton.addEventListener("click", () => {
-        const transfer = new DataTransfer();
-        Array.from(productImageFileInput.files)
-          .filter(file => file !== item.file)
-          .forEach(file => transfer.items.add(file));
-        productImageFileInput.files = transfer.files;
+        selectedProductImageFiles = selectedProductImageFiles.filter(file => file !== item.file);
+        productImageFileInput.value = "";
         updateProductImagePreview();
       });
       card.append(removeButton);
@@ -203,11 +202,9 @@ function updateProductImagePreview() {
 }
 
 productImageFileInput.addEventListener("change", () => {
-  const imageFiles = Array.from(productImageFileInput.files);
-  if (!imageFiles.length) {
-    updateProductImagePreview();
-    return;
-  }
+  const newImageFiles = Array.from(productImageFileInput.files);
+  if (!newImageFiles.length) return;
+  const imageFiles = [...selectedProductImageFiles, ...newImageFiles];
   if (imageFiles.length > maxProductImages) {
     productImageFileInput.value = "";
     updateProductImagePreview();
@@ -226,6 +223,8 @@ productImageFileInput.addEventListener("change", () => {
     showAdminMessage("Chaque image doit faire 5 Mo maximum.", true);
     return;
   }
+  selectedProductImageFiles = imageFiles;
+  productImageFileInput.value = "";
   updateProductImagePreview();
 });
 
@@ -511,6 +510,7 @@ document.querySelectorAll(".admin-tab").forEach(button => {
 document.querySelector("#new-product-button").addEventListener("click", () => {
   productForm.reset();
   productImageFileInput.value = "";
+  selectedProductImageFiles = [];
   existingProductImageUrls = [];
   productForm.elements.image_url.value = "";
   productForm.elements.id.value = "";
@@ -536,6 +536,7 @@ productForm.elements.slug.addEventListener("input", () => {
 function closeProductForm() {
   productForm.reset();
   productImageFileInput.value = "";
+  selectedProductImageFiles = [];
   existingProductImageUrls = [];
   productForm.elements.image_url.value = "";
   productForm.hidden = true;
@@ -549,7 +550,7 @@ productForm.addEventListener("submit", async event => {
   event.preventDefault();
   if (!productForm.reportValidity()) return;
   const values = new FormData(productForm);
-  const imageFiles = Array.from(productImageFileInput.files);
+  const imageFiles = [...selectedProductImageFiles];
   let imageUrls = imageFiles.length ? [] : [...existingProductImageUrls];
   if (imageFiles.length) {
     if (imageFiles.length > maxProductImages || imageFiles.some(imageFile =>
@@ -582,6 +583,7 @@ productForm.addEventListener("submit", async event => {
     }
 
     existingProductImageUrls = imageUrls;
+    selectedProductImageFiles = [];
     productForm.elements.image_url.value = imageUrls[0];
     productImageFileInput.value = "";
     updateProductImagePreview();

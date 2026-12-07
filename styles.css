@@ -418,12 +418,12 @@ img { display: block; max-width: 100%; }
 .admin-product-field small { color: #95868d; font-size: 10px; line-height: 1.5; }
 .admin-image-preview { min-height: 94px; padding: 10px; border: 1px dashed #e6d9df; border-radius: 10px; background: #fdfafb; }
 .admin-image-preview-list { display: flex; flex-wrap: wrap; gap: 10px; }
-.admin-image-preview-item { width: 104px; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.admin-image-preview-item { width: 104px; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
 .admin-product-image-preview { width: 104px; height: 78px; flex: 0 0 auto; border-radius: 7px; object-fit: contain; background: white; }
 .admin-image-preview-empty[hidden] { display: none; }
 .admin-image-preview-empty { color: #95868d; font-size: 10px; }
 .admin-image-preview-caption { overflow: hidden; color: #75656d; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
-.admin-remove-product-image { min-height: 27px; padding: 0 8px; border: 1px solid #ead4dc; border-radius: 7px; background: white; color: #8c3657; font-size: 9px; font-weight: 700; cursor: pointer; }
+.admin-remove-product-image { min-height: 40px; padding: 0 8px; border: 1px solid #ead4dc; border-radius: 7px; background: white; color: #8c3657; font-size: 10px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
 .admin-remove-product-image:hover { background: #fff4f7; }
 .admin-visibility-toggle { display: flex; align-items: center; gap: 12px; margin-top: 20px !important; padding: 14px; border: 1px solid #f0e5ea; border-radius: 11px; background: #fffafd; cursor: pointer; }
 .admin-visibility-toggle > input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; accent-color: var(--purple); }
@@ -536,6 +536,9 @@ img { display: block; max-width: 100%; }
   .admin-metric-icon { width: 38px; height: 38px; }
   .admin-product-fields { grid-template-columns: 1fr; gap: 14px; }
   .admin-product-field-full { grid-column: auto; }
+  .admin-image-preview-item { width: calc(50% - 5px); }
+  .admin-product-image-preview { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .admin-remove-product-image { min-height: 44px; font-size: 12px; }
   .admin-form-actions { align-items: stretch; flex-direction: column; }
   .admin-form-actions .button { width: 100%; }
   .admin-product-row { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
