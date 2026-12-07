@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Merci pour votre commande — Talourdte</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="cart-store.js" defer></script>
+  <script src="page-nav.js" defer></script>
+  <script src="thank-you.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <button class="icon-button menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Talourdte, accueil">
+      <img class="brand-logo" src="https://cdn.youcan.shop/stores/0630bb88f8f410bb4aa538e11835d148/others/KA6wGkljzheqKOlujvCGF2kKJsQtRmNTX2eWaE5q.webp" alt="تالوردت - Talourdte">
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#produits">Boutique</a>
+      <a href="contact.html">Contactez Nous</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button cart-toggle" href="checkout.html" aria-label="Voir le panier">
+        <span class="cart-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span>
+        <span class="cart-total" aria-live="polite">0 DH</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page-main thank-you-page">
+    <section class="thank-you-card" aria-labelledby="thank-you-title">
+      <span class="thank-you-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="m8 16 5 5L24 10"/></svg>
+      </span>
+      <p class="eyebrow">COMMANDE ENREGISTRÉE</p>
+      <h1 id="thank-you-title">Merci pour votre commande !</h1>
+      <p class="thank-you-copy">Votre commande a bien été enregistrée. Notre équipe vous contactera pour confirmer les détails de la livraison.</p>
+      <p class="thank-you-reference" data-order-reference hidden>
+        <span>Référence de votre commande</span>
+        <strong id="thank-you-order-id"></strong>
+      </p>
+      <p class="thank-you-payment">Paiement à la livraison</p>
+      <div class="thank-you-actions">
+        <a class="button button-purple" href="index.html#produits">Continuer mes achats <span aria-hidden="true">→</span></a>
+        <a class="thank-you-contact" href="contact.html">Nous contacter</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <span>© Talourdte — Soins inspirés par la rose marocaine</span>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Administration — Talourdte</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="supabase-config.js" defer></script>
+  <script src="supabase-client.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header admin-header">
+    <a class="brand" href="index.html" aria-label="Retour au site">
+      <img class="brand-logo" src="https://cdn.youcan.shop/stores/0630bb88f8f410bb4aa538e11835d148/others/KA6wGkljzheqKOlujvCGF2kKJsQtRmNTX2eWaE5q.webp" alt="Talourdte">
+    </a>
+    <a class="admin-store-link" href="index.html">Voir la boutique <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="page-main admin-page">
+    <section class="page-intro admin-intro">
+      <div>
+        <p class="eyebrow">ESPACE PRIVÉ <span aria-hidden="true">·</span> TALOURDTE</p>
+        <h1>Administration de la boutique</h1>
+        <p>Gérez vos produits, suivez les commandes et gardez votre boutique à jour.</p>
+      </div>
+      <span class="admin-secure-pill"><span aria-hidden="true"></span> Espace sécurisé</span>
+    </section>
+
+    <p class="admin-message" role="status" aria-live="polite"></p>
+
+    <section class="admin-login">
+      <form class="site-form" id="admin-login-form">
+        <p class="eyebrow">BON RETOUR</p>
+        <h2>Connexion administrateur</h2>
+        <p class="admin-login-description">Connectez-vous pour gérer votre catalogue et vos commandes.</p>
+        <label for="admin-email">Email</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" required>
+        <label for="admin-password">Mot de passe</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="button button-purple admin-login-submit" type="submit">Se connecter <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="admin-workspace" hidden>
+      <div class="admin-toolbar">
+        <nav class="admin-tabs" aria-label="Sections d’administration">
+          <button class="admin-tab active" type="button" data-tab="products" aria-pressed="true">Produits</button>
+          <button class="admin-tab" type="button" data-tab="orders" aria-pressed="false">Commandes</button>
+          <button class="admin-tab" type="button" data-tab="settings" aria-pressed="false">Paramètres</button>
+        </nav>
+        <button class="button admin-signout" type="button"><span aria-hidden="true">↪</span> Se déconnecter</button>
+      </div>
+
+      <section class="admin-overview" aria-label="Vue d’ensemble">
+        <article class="admin-metric-card">
+          <span class="admin-metric-icon" aria-hidden="true">✿</span>
+          <div><p>Produits au catalogue</p><strong id="admin-total-products">—</strong></div>
+        </article>
+        <article class="admin-metric-card">
+          <span class="admin-metric-icon" aria-hidden="true">✓</span>
+          <div><p>Disponibles en boutique</p><strong id="admin-active-products">—</strong></div>
+        </article>
+        <article class="admin-metric-card">
+          <span class="admin-metric-icon" aria-hidden="true">◷</span>
+          <div><p>Commandes à traiter</p><strong id="admin-new-orders">—</strong></div>
+        </article>
+      </section>
+
+      <section class="admin-section" data-panel="products">
+        <div class="admin-section-heading">
+          <div><p class="eyebrow">CATALOGUE</p><h2>Produits</h2></div>
+          <button class="button button-purple" id="new-product-button" type="button">Ajouter un produit</button>
+        </div>
+        <form class="site-form admin-product-form" hidden>
+          <div class="admin-form-header">
+            <div>
+              <p class="eyebrow">DÉTAILS DU PRODUIT</p>
+              <h3 class="product-form-title">Ajouter un produit</h3>
+              <p class="admin-product-form-description">Renseignez les informations qui seront visibles dans votre boutique.</p>
+            </div>
+            <button class="admin-close-form" type="button" aria-label="Fermer le formulaire">×</button>
+          </div>
+          <input name="id" type="hidden">
+          <div class="admin-product-fields">
+            <div class="admin-product-field">
+              <label for="admin-product-name">Nom du produit</label>
+              <input id="admin-product-name" name="name" maxlength="160" placeholder="Ex. Huile de Rose" required>
+            </div>
+            <div class="admin-product-field">
+              <label for="admin-product-slug">Lien du produit</label>
+              <input id="admin-product-slug" name="slug" maxlength="120" placeholder="huile-de-rose" required>
+              <small>Utilisé dans l’adresse de la page produit.</small>
+            </div>
+            <div class="admin-product-field">
+              <label for="admin-product-category">Collection</label>
+              <select id="admin-product-category" name="category" required>
+                <option value="Soins de la peau">Soins peau</option>
+                <option value="Beauté">Beauté</option>
+                <option value="Pack">Pack</option>
+              </select>
+            </div>
+            <div class="admin-product-field">
+              <label for="admin-product-price">Prix (DH)</label>
+              <input id="admin-product-price" name="price" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+            </div>
+            <div class="admin-product-field admin-product-field-full">
+              <label for="admin-product-file">Images du produit depuis l’ordinateur</label>
+              <input id="admin-product-file" name="image_files" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
+              <small>Choisissez jusqu’à 4 images (JPEG, PNG, WebP ou AVIF · 5 Mo par image). Une nouvelle sélection remplace la galerie actuelle.</small>
+              <input id="admin-product-image" name="image_url" type="hidden">
+              <div class="admin-image-preview" aria-live="polite">
+                <div class="admin-image-preview-list"></div>
+                <span class="admin-image-preview-empty">L’aperçu de l’image apparaîtra ici</span>
+              </div>
+            </div>
+            <div class="admin-product-field admin-product-field-full">
+              <label for="admin-product-description">Description</label>
+              <textarea id="admin-product-description" name="description" rows="5" placeholder="Décrivez le produit et ses principaux avantages."></textarea>
+            </div>
+          </div>
+          <label class="admin-visibility-toggle">
+            <input name="active" type="checkbox" checked>
+            <span class="admin-visibility-copy"><strong>Afficher dans la boutique</strong><small>Les clients pourront voir et commander ce produit.</small></span>
+          </label>
+          <div class="admin-form-actions">
+            <button class="button button-purple admin-save-product" type="submit">Ajouter le produit</button>
+            <button class="button admin-cancel-edit" type="button">Annuler</button>
+          </div>
+        </form>
+        <div class="admin-product-list"></div>
+      </section>
+
+      <section class="admin-section" data-panel="orders" hidden>
+        <div class="admin-section-heading admin-orders-heading">
+          <div class="admin-orders-title">
+            <p class="eyebrow">SUIVI</p>
+            <h2>Commandes</h2>
+            <p>Consultez les demandes reçues et mettez leur statut à jour.</p>
+          </div>
+          <div class="admin-order-tools">
+            <label class="admin-filter-label" for="order-status-filter">Filtrer par statut</label>
+            <select id="order-status-filter">
+              <option value="">Toutes</option>
+              <option value="new">Nouvelles</option>
+              <option value="confirmed">Confirmées</option>
+              <option value="preparing">En préparation</option>
+              <option value="shipped">Expédiées</option>
+              <option value="delivered">Livrées</option>
+              <option value="cancelled">Annulées</option>
+            </select>
+            <button class="button admin-refresh-orders" type="button"><span aria-hidden="true">↻</span> Actualiser</button>
+          </div>
+        </div>
+        <p class="admin-order-count" aria-live="polite"></p>
+        <div class="admin-order-list" aria-live="polite"></div>
+      </section>
+
+      <section class="admin-section" data-panel="settings" hidden>
+        <div class="admin-section-heading">
+          <div><p class="eyebrow">CONFIGURATION</p><h2>Paramètres</h2></div>
+        </div>
+        <form class="site-form admin-settings-form">
+          <h2>Liens du pied de page</h2>
+          <p>Les liens enregistrés seront affichés dans « Suivez-nous » sur la boutique.</p>
+          <label for="admin-whatsapp-url">WhatsApp</label>
+          <input id="admin-whatsapp-url" name="whatsapp_url" type="url" pattern="https://.*" maxlength="500" required>
+          <label for="admin-instagram-url">Instagram</label>
+          <input id="admin-instagram-url" name="instagram_url" type="url" pattern="https://.*" maxlength="500" placeholder="https://www.instagram.com/...">
+          <label for="admin-facebook-url">Facebook</label>
+          <input id="admin-facebook-url" name="facebook_url" type="url" pattern="https://.*" maxlength="500" placeholder="https://www.facebook.com/...">
+          <label for="admin-tiktok-url">TikTok</label>
+          <input id="admin-tiktok-url" name="tiktok_url" type="url" pattern="https://.*" maxlength="500" placeholder="https://www.tiktok.com/@...">
+          <div class="admin-form-actions">
+            <button class="button button-purple" type="submit">Enregistrer les liens</button>
+          </div>
+        </form>
+        <form class="site-form admin-credentials-form">
+          <h2>Connexion administrateur</h2>
+          <p>Modifiez l’adresse email ou le mot de passe utilisés pour accéder à l’administration.</p>
+          <p class="admin-current-email">Adresse actuelle : <strong id="admin-current-email">Chargement…</strong></p>
+          <label for="admin-new-email">Nouvelle adresse email</label>
+          <input id="admin-new-email" name="new_email" type="email" autocomplete="email" maxlength="254" placeholder="Laissez vide pour ne pas la modifier">
+          <small>Un email de confirmation peut être nécessaire pour valider la nouvelle adresse.</small>
+          <label for="admin-new-password">Nouveau mot de passe</label>
+          <input id="admin-new-password" name="new_password" type="password" autocomplete="new-password" minlength="8" placeholder="Au moins 8 caractères">
+          <label for="admin-confirm-password">Confirmer le nouveau mot de passe</label>
+          <input id="admin-confirm-password" name="confirm_password" type="password" autocomplete="new-password" placeholder="Saisissez-le une deuxième fois">
+          <div class="admin-form-actions">
+            <button class="button button-purple" type="submit">Mettre à jour les identifiants</button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+  <div id="admin-print-ticket" class="admin-print-ticket" aria-live="off"></div>
+  <script src="admin.js" defer></script>
+</body>
+</html>
