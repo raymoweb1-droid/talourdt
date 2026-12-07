@@ -11,7 +11,7 @@ function showProductMessage(title, text) {
   description.textContent = text;
   const link = document.createElement("a");
   link.className = "button button-purple";
-  link.href = "index.html#produits";
+  link.href = "/#produits";
   link.textContent = "Voir la boutique";
   message.append(heading, description, link);
   productDetail.append(message);

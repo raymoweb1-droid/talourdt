@@ -80,7 +80,7 @@ checkoutForm.addEventListener("submit", async event => {
   }
 
   window.TalourdteCart.save([]);
-  window.location.assign(`thank-you.html?order=${encodeURIComponent(orderId)}`);
+  window.location.assign(`/thank-you?order=${encodeURIComponent(orderId)}`);
 });
 
 window.addEventListener("storage", renderCheckout);
