@@ -42,7 +42,7 @@ function createProductCard(product) {
   photo.className = "product-photo";
 
   const imageLink = document.createElement("a");
-  imageLink.href = `/product?product=${encodeURIComponent(product.slug)}`;
+  imageLink.href = `/products/${encodeURIComponent(product.slug)}`;
   imageLink.setAttribute("aria-label", `Voir ${product.name}`);
   const image = document.createElement("img");
   image.src = product.image_url;

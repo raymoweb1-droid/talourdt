@@ -1,4 +1,43 @@
 const productDetail = document.querySelector(".product-detail");
+const siteOrigin = "https://talourdt.com";
+
+function updateProductSeo(product, imageUrl) {
+  const productUrl = new URL(`/products/${encodeURIComponent(product.slug)}`, siteOrigin).href;
+  const description = String(product.description || "Découvrez ce produit de beauté Talourdte inspiré par la rose marocaine.")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160);
+  const title = `${product.name} — Talourdte`;
+
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('link[rel="canonical"]').href = productUrl;
+  document.querySelector('meta[property="og:title"]').content = title;
+  document.querySelector('meta[property="og:description"]').content = description;
+  document.querySelector('meta[property="og:url"]').content = productUrl;
+  document.querySelector('meta[property="og:image"]').content = imageUrl;
+  document.querySelector('meta[name="twitter:title"]').content = title;
+  document.querySelector('meta[name="twitter:description"]').content = description;
+  document.querySelector('meta[name="twitter:image"]').content = imageUrl;
+
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description,
+    image: product.image_urls?.length ? product.image_urls : [imageUrl],
+    sku: product.slug,
+    brand: { "@type": "Brand", name: "Talourdte" },
+    offers: {
+      "@type": "Offer",
+      url: productUrl,
+      priceCurrency: "MAD",
+      price: Number(product.price).toFixed(2),
+      seller: { "@type": "Organization", name: "Talourdte" }
+    }
+  };
+  document.querySelector("#product-json-ld").textContent = JSON.stringify(productSchema);
+}
 
 function showProductMessage(title, text) {
   productDetail.replaceChildren();
@@ -18,7 +57,10 @@ function showProductMessage(title, text) {
 }
 
 async function loadProduct() {
-  const slug = new URLSearchParams(window.location.search).get("product");
+  const pathMatch = window.location.pathname.match(/^\/products\/([^/]+)\/?$/);
+  const slug = pathMatch
+    ? decodeURIComponent(pathMatch[1])
+    : new URLSearchParams(window.location.search).get("product");
   if (!slug) {
     showProductMessage("Produit introuvable", "Choisissez un produit dans la boutique.");
     return;
@@ -46,7 +88,6 @@ async function loadProduct() {
     return;
   }
 
-  document.title = `${product.name} — Talourdte`;
   const image = document.querySelector(".detail-image");
   const imageUrls = Array.isArray(product.image_urls)
     ? product.image_urls.filter(url => typeof url === "string" && url.startsWith("https://"))
@@ -55,6 +96,7 @@ async function loadProduct() {
   const productImages = [...new Set(imageUrls)].slice(0, 4);
   image.src = productImages[0] || product.image_url;
   image.alt = product.name;
+  updateProductSeo({ ...product, image_urls: productImages }, image.src);
   const thumbnails = document.querySelector(".product-image-thumbnails");
   thumbnails.replaceChildren();
   thumbnails.hidden = productImages.length < 2;

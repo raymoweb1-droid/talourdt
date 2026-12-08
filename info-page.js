@@ -162,8 +162,11 @@ const infoPages = {
   }
 };
 
-function renderInfoPage(page) {
+function renderInfoPage(page, pageKey) {
   document.title = `${page.title} — Talourdte`;
+  document.querySelector('meta[name="description"]').content = page.intro.slice(0, 160);
+  const canonical = new URL(pageKey ? `/info/${encodeURIComponent(pageKey)}` : "/info", "https://talourdt.com");
+  document.querySelector('link[rel="canonical"]').href = canonical.href;
   document.querySelector("[data-info-eyebrow]").textContent = page.eyebrow;
   document.querySelector("[data-info-title]").textContent = page.title;
   document.querySelector("[data-info-intro]").textContent = page.intro;
@@ -186,15 +189,20 @@ function renderInfoPage(page) {
   document.querySelector("[data-info-action]").hidden = !page.action;
 }
 
-const currentPage = infoPages[new URLSearchParams(window.location.search).get("page")];
+const infoPathMatch = window.location.pathname.match(/^\/info\/([^/]+)\/?$/);
+const infoPageKey = infoPathMatch
+  ? decodeURIComponent(infoPathMatch[1])
+  : new URLSearchParams(window.location.search).get("page");
+const currentPage = infoPages[infoPageKey];
 if (currentPage) {
-  renderInfoPage(currentPage);
+  renderInfoPage(currentPage, infoPageKey);
 } else {
+  document.querySelector('meta[name="robots"]').content = "noindex, nofollow";
   renderInfoPage({
     title: "Page introuvable",
     eyebrow: "INFORMATIONS",
     intro: "Cette page n'existe pas ou le lien est incomplet.",
     sections: [{ heading: "Continuer", paragraphs: ["Retournez à la boutique ou contactez-nous si vous avez besoin d'aide."] }],
     action: true
-  });
+  }, "");
 }

@@ -7,5 +7,15 @@
       "destination": "/",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/products/:slug",
+      "destination": "/product?product=:slug"
+    },
+    {
+      "source": "/info/:page",
+      "destination": "/info?page=:page"
+    }
   ]
 }
